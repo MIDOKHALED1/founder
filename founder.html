@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Founder Learning OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===================== GLOBAL STYLE ===================== -->
+<style>
+*{
+  box-sizing:border-box;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#eef2ff,#ffffff);
+  color:#0f172a;
+}
+
+/* ===================== HEADER ===================== */
+header{
+  padding:32px 6%;
+  background:#020617;
+  color:white;
+}
+header h1{margin:0}
+header p{opacity:.7}
+
+/* ===================== DASHBOARD ===================== */
+#dashboard{
+  padding:28px 6%;
+  background:linear-gradient(135deg,#0f172a,#020617);
+  color:white;
+}
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:20px;
+}
+.stat{
+  background:#1e293b;
+  padding:18px;
+  border-radius:16px;
+}
+.stat span{
+  font-size:13px;
+  opacity:.7;
+}
+.stat b{
+  display:block;
+  font-size:24px;
+  margin-top:6px;
+}
+
+/* ===================== NAV ===================== */
+nav{
+  display:flex;
+  gap:14px;
+  padding:20px;
+  justify-content:center;
+  background:#020617;
+}
+nav button{
+  padding:12px 20px;
+  border:none;
+  border-radius:14px;
+  background:#1e293b;
+  color:white;
+  cursor:pointer;
+  font-weight:600;
+  transition:.25s;
+}
+nav button:hover{
+  transform:translateY(-2px);
+  background:#334155;
+}
+
+/* ===================== SECTIONS ===================== */
+section{
+  padding:50px 6%;
+  min-height:100vh;
+}
+.hidden{display:none}
+
+/* ===================== PHASE BACKGROUNDS ===================== */
+.phase1{
+  background:linear-gradient(135deg,#e0e7ff,#f8fafc);
+}
+.phase2{
+  background:linear-gradient(135deg,#dcfce7,#f0fdf4);
+}
+.phase3{
+  background:linear-gradient(135deg,#fff7ed,#fffbeb);
+}
+
+/* ===================== GRID ===================== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:22px;
+  margin-top:30px;
+}
+
+/* ===================== CARD ===================== */
+.card{
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  box-shadow:0 10px 24px rgba(0,0,0,.15);
+  transition:.25s ease;
+  cursor:pointer;
+}
+.card:hover{
+  transform:translateY(-4px) scale(1.015);
+}
+.card.active{
+  background:#f9fafb;
+}
+.card h3{margin:6px 0}
+.badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:20px;
+  background:#020617;
+  color:white;
+  font-size:12px;
+}
+
+/* ===================== DETAILS ===================== */
+.details{
+  display:none;
+  margin-top:14px;
+  font-size:14px;
+  line-height:1.75;
+  color:#374151;
+}
+.card.active .details{
+  display:block;
+}
+.details ul{
+  padding-left:18px;
+}
+
+/* ===================== FOOTER ===================== */
+footer{
+  padding:30px;
+  text-align:center;
+  background:#020617;
+  color:white;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <h1>Founder Learning OS</h1>
+  <p>One system. One path. Zero confusion.</p>
+</header>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section id="dashboard">
+  <h2>📊 Dashboard</h2>
+  <div class="dashboard-grid">
+    <div class="stat"><span>Current Phase</span><b id="dPhase">1</b></div>
+    <div class="stat"><span>Total Materials</span><b id="dTotal">0</b></div>
+    <div class="stat"><span>Opened Materials</span><b id="dDone">0</b></div>
+    <div class="stat"><span>Progress</span><b id="dProgress">0%</b></div>
+  </div>
+</section>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <button onclick="showPhase(1)">Phase 1 – CS</button>
+  <button onclick="showPhase(2)">Phase 2 – Systems</button>
+  <button onclick="showPhase(3)">Phase 3 – Founder</button>
+</nav>
+
+<!-- ===================== PHASE 1 ===================== -->
+<section id="p1" class="phase1">
+<h1>Phase 1 – Computer Science Foundations (2 Years)</h1>
+
+<div class="grid">
+<div class="card" onclick="toggle(this)">
+<span class="badge">Core CS</span>
+<h3>Programming Fundamentals</h3>
+<div class="details">
+<b>What:</b> التفكير البرمجي من الصفر.<br><br>
+<b>Why:</b> ده الأساس لأي Founder تقني.<br><br>
+<b>Learn:</b>
+<ul>
+<li>Variables – Conditions – Loops</li>
+<li>Functions</li>
+<li>Debugging</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>Automate the Boring Stuff</li>
+<li>Think Like a Programmer</li>
+</ul>
+</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<span class="badge">Core CS</span>
+<h3>Data Structures</h3>
+<div class="details">
+<ul>
+<li>Arrays</li>
+<li>Linked Lists</li>
+<li>Stacks & Queues</li>
+<li>Trees & Hash Tables</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>Grokking Algorithms</li>
+</ul>
+</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<span class="badge">Logic</span>
+<h3>Algorithms</h3>
+<div class="details">
+<ul>
+<li>Sorting</li>
+<li>Searching</li>
+<li>Big O</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>CLRS</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===================== PHASE 2 ===================== -->
+<section id="p2" class="phase2 hidden">
+<h1>Phase 2 – Systems & Engineering (2 Years)</h1>
+
+<div class="grid">
+<div class="card" onclick="toggle(this)">
+<span class="badge">Systems</span>
+<h3>Operating Systems</h3>
+<div class="details">
+<ul>
+<li>Processes</li>
+<li>Threads</li>
+<li>Memory</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>Operating System Concepts</li>
+</ul>
+</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<span class="badge">Backend</span>
+<h3>Databases</h3>
+<div class="details">
+<ul>
+<li>SQL</li>
+<li>NoSQL</li>
+<li>Indexes</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>Designing Data-Intensive Apps</li>
+</ul>
+</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<span class="badge">Architecture</span>
+<h3>System Design</h3>
+<div class="details">
+<ul>
+<li>Scalability</li>
+<li>Caching</li>
+<li>Load Balancing</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===================== PHASE 3 ===================== -->
+<section id="p3" class="phase3 hidden">
+<h1>Phase 3 – Founder Level (1 Year)</h1>
+
+<div class="grid">
+<div class="card" onclick="toggle(this)">
+<span class="badge">Mindset</span>
+<h3>Product Thinking</h3>
+<div class="details">
+<ul>
+<li>User Problems</li>
+<li>Value Proposition</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>Inspired</li>
+</ul>
+</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<span class="badge">Business</span>
+<h3>Startups</h3>
+<div class="details">
+<ul>
+<li>Business Models</li>
+<li>Growth</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>The Lean Startup</li>
+<li>Zero to One</li>
+</ul>
+</div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+<span class="badge">Leadership</span>
+<h3>Vision & Leadership</h3>
+<div class="details">
+<ul>
+<li>Decision Making</li>
+<li>Long-term Thinking</li>
+</ul>
+<b>Books:</b>
+<ul>
+<li>The Hard Thing About Hard Things</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+Founder Learning OS — Build quietly. Win loudly.
+</footer>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+let currentPhase = 1;
+
+function toggle(card){
+  card.classList.toggle("active");
+  updateDashboard();
+}
+
+function showPhase(n){
+  currentPhase = n;
+  document.getElementById("p1").classList.add("hidden");
+  document.getElementById("p2").classList.add("hidden");
+  document.getElementById("p3").classList.add("hidden");
+  document.getElementById("p"+n).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  updateDashboard();
+}
+
+function updateDashboard(){
+  const section = document.getElementById("p"+currentPhase);
+  const cards = section.querySelectorAll(".card");
+  const active = section.querySelectorAll(".card.active");
+
+  document.getElementById("dPhase").innerText = currentPhase;
+  document.getElementById("dTotal").innerText = cards.length;
+  document.getElementById("dDone").innerText = active.length;
+  document.getElementById("dProgress").innerText =
+    Math.round((active.length / cards.length) * 100) + "%";
+}
+
+updateDashboard();
+</script>
+
+</body>
+</html>
